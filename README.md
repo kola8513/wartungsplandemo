@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/kola8513/wartungsplandemo/actions/workflows/tests.yml/badge.svg)](https://github.com/kola8513/wartungsplandemo/actions/workflows/tests.yml)
 
->  Wartungsplan is a web application (R Shiny + PostgreSQL)
+> Wartungsplan is a web application (R Shiny + PostgreSQL)
 > that replaces paper maintenance lists in a medical laboratory. Staff tick off
 > each instrument's tasks due today or record why a task was not done; the app
 > shows overdue tasks, a monthly overview and exports the month as a PDF, with a
@@ -127,41 +127,45 @@ trotzdem im Code. Details: [docs/DEMO.md](docs/DEMO.md).
 | [docs/TECHNICAL_DOCUMENTATION.md](docs/TECHNICAL_DOCUMENTATION.md) | Aufbau, Module, Datenmodell, Fälligkeitslogik (englisch) |
 | [docs/DEMO.md](docs/DEMO.md) | Demo-Version und Erzeugung der synthetischen Daten (englisch) |
 | [docs/TESTING.md](docs/TESTING.md) | Tests ausführen und erweitern (englisch) |
-| [CHANGELOG.md](CHANGELOG.md) | Versionen und Änderungen |
 
 ---
 
 ## Lokal starten
 
-Voraussetzungen: R ≥ 4.5 und eine PostgreSQL-Datenbank.
+Dieser Code startet immer als **Demo**: ohne Anmeldung, mit fiktiven Daten, die
+täglich neu erzeugt werden. Voraussetzungen: R ≥ 4.5 und eine **eigene, leere**
+PostgreSQL-Datenbank, deren Name auf `_demo` endet, mit einem Datenbankbenutzer,
+der kein Superuser ist.
+
+> **Achtung:** Beim täglichen Zurücksetzen löscht die Demo alle Tabellen dieser
+> Datenbank. Nie eine Datenbank mit echten Daten verwenden.
 
 ```r
 renv::restore()                  # Paketversionen aus renv.lock
-# Zugangsdaten in ~/.Renviron (nie ins Repository):
-#   DB_NAME=…  DB_HOST=…  DB_PORT=5433  DB_USER=…  DB_PASSWORD=…
+# Zugangsdaten in ~/.Renviron (nie ins Repository), dann R neu starten:
+#   Demo_DB_NAME=wartungsplan_demo  Demo_DB_HOST=localhost  Demo_DB_PORT=5432
+#   Demo_DB_USER=…  Demo_DB_PASSWORD=…
 shiny::runApp()
 ```
 
-Die Tabellen werden beim ersten Start automatisch angelegt.
+Tabellen und Beispieldaten werden beim ersten Start automatisch angelegt.
 
-### Eigene Geräte und Aufgaben
+### Für das eigene Labor anpassen
 
-Die Geräte des Zentrallabors Oldenburg sind derzeit im Code hinterlegt; eine
-Geräteverwaltung in der Oberfläche gibt es noch nicht. Für ein eigenes Labor:
+Die Geräte des Zentrallabors Oldenburg sind im Code hinterlegt; eine
+Geräteverwaltung in der Oberfläche gibt es noch nicht. So lässt sich die Demo
+mit eigenen Geräten ausprobieren:
 
 1. Geräte (Kennung und Name) in `ensure_schema()` (`R/03_database.R`) festlegen.
 2. Je Gerät eine Aufgabenvorlage in `build_initial_table()` (`R/04_device_templates.R`):
    eine Zeile je Wartungsabschnitt (z. B. „Täglich“, „Wöchentlich (Mittwoch)“,
    „Monatlich“), darunter die Aufgaben. Die Abschnittsnamen bestimmen die Fälligkeit.
 3. Gruppierung auf der Startseite in den Listen `arbeitsplaetze` (`app.R`) anpassen.
-4. In die `.Renviron` neben die `DB_*`-Zeilen (ab Version 1.12.0):
-   `WP_SEED_ADMINS=abc,def` (Kürzel der ersten Admins; sie melden sich mit
-   leerem Passwort an und legen dabei ihr Passwort fest),
-   `WP_ADMIN_CONTACT="…"` (Ansprechpersonen, die Mitarbeitende sehen) und
-   optional `WP_LAYOUT_EDITORS=…`.
 
-Danach werden Aufgaben in der Oberfläche unter „Verwaltung“ gepflegt. Details:
-Abschnitt 4 der [Anleitung zur Demo](www/wartungsplan-demo-anleitung.pdf).
+Ein Betrieb mit Anmeldung und dauerhaften Daten (ohne Demo-Schicht `R/08`,
+`R/09`) ist in dieser Fassung noch nicht vorgesehen. Bei Interesse bitte ein
+Issue auf GitHub anlegen. Details zur Bedienung: Abschnitt 4 der
+[Anleitung zur Demo](www/wartungsplan-demo-anleitung.pdf).
 
 ---
 
@@ -172,7 +176,11 @@ wird automatisch geprüft: Für jeden Zeitplan jedes Geräts und jeden Tag über
 Jahre wird die Fälligkeitslogik der App mit einer unabhängigen Referenz
 verglichen. Weitere Tests decken Datums- und Feiertagslogik, Gerätepläne,
 Einträge, Bemerkungen, Änderungsprotokoll, PDF-Export und die synthetischen
-Demo-Daten ab (rund 2.970 Prüfungen, keine Datenbank nötig).
+Demo-Daten ab (rund 2.980 Prüfungen, keine Datenbank nötig).
+
+```r
+install.packages(c("testthat", "withr"))   # einmalig, nur für die Tests
+```
 
 ```bash
 Rscript tests/run_tests.R
