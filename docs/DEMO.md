@@ -212,7 +212,7 @@ overwrites them.
   only concerns g15 and is therefore not visible in the demo.
 - No "Letzte Bemerkung" line under the tasks: `make_demo.R` replaces one line
   of the app (`demo_patches`); it stops if that line changes in the real app.
-- Device codes (g1, g2 ...) are not shown to visitors ("Alle Aufgaben sehen", feedback list): further `demo_patches` lines in `make_demo.R`.
+- Device codes (g1, g2 ...) are not shown to visitors ("Alle Aufgaben sehen", feedback list, device header of the checklist): further `demo_patches` lines in `make_demo.R`.
 - No "Offene Wartungsaufgaben heute" dialog after the welcome dialog (`R/09_demo_server.R`).
 - Logo / device image upload (1.13.0): `IMAGE_SESSION_ONLY <- TRUE` in
   `R/08_demo.R`. Visitors can try the upload buttons; the picture is shown only

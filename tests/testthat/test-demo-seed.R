@@ -132,7 +132,7 @@ test_that("Demo zeigt die gewuenschten Geraete nicht und keine 'Letzte Bemerkung
 
 test_that("Demo: keine Geraete-Kennungen (g1 ...) und kein Aufgaben-Fenster nach dem Start", {
   app <- readLines(file.path(APP_ROOT, "app.R"), encoding = "UTF-8", warn = FALSE)
-  expect_equal(sum(grepl("# Demo: ohne Geraete-Kennung", app, fixed = TRUE)), 4L)
+  expect_equal(sum(grepl("# Demo: ohne Geraete-Kennung", app, fixed = TRUE)), 5L)
   srv <- readLines(file.path(APP_ROOT, "R", "09_demo_server.R"), encoding = "UTF-8", warn = FALSE)
   expect_false(any(grepl("show_due_tasks_dialog(", srv, fixed = TRUE)))
 })

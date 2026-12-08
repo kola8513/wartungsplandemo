@@ -4572,7 +4572,7 @@ server <- function(input, output, session) {
                  background: linear-gradient(135deg, #003B73 0%, #136377 100%);
                  color:#fff; border-radius:8px;",
         tags$div(style = "font-size:18px;", icon("microchip")),
-        tags$div(style = "font-weight:600; font-size:15px;", device_label),
+        tags$div(style = "font-weight:600; font-size:15px;", device_label), if (FALSE)   # Demo: ohne Geraete-Kennung
         tags$div(style = "margin-left:auto; background:rgba(255,255,255,0.2);
                           padding:4px 10px; border-radius:999px; font-size:12px;
                           font-weight:600; letter-spacing:.5px;",
