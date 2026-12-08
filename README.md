@@ -2,12 +2,12 @@
 
 [![tests](https://github.com/kola8513/wartungsplandemo/actions/workflows/tests.yml/badge.svg)](https://github.com/kola8513/wartungsplandemo/actions/workflows/tests.yml)
 
-> **English summary.** Wartungsplan is a web application (R Shiny + PostgreSQL)
+>  Wartungsplan is a web application (R Shiny + PostgreSQL)
 > that replaces paper maintenance lists in a medical laboratory. Staff tick off
 > each instrument's tasks due today or record why a task was not done; the app
 > shows overdue tasks, a monthly overview and exports the month as a PDF, with a
 > complete audit trail. Try the demo without login:
-> <https://kc.uol.de/wartungsplandemo> · Guide for readers:
+> <https://kc.uol.de/wartungsplandemo> · Here is the Guide for readers:
 > [English](www/wartungsplan-demo-guide-en.pdf),
 > [Deutsch](www/wartungsplan-demo-anleitung.pdf). The user interface is in German.
 
