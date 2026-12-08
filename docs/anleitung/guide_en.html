@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wartungsplan – Guide to the demo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<h1>Wartungsplan – Guide to the demo</h1>
+<p class="sub">For readers who want to try the application or use it in their own laboratory</p>
+
+<div class="box">
+  <b>Demo:</b> https://kc.uol.de/wartungsplandemo<br>
+  <b>Source code and questions:</b> https://github.com/kola8513/wartungsplandemo<br>
+  Yadwinder Kaur, Institute of Clinical Chemistry and Laboratory Medicine,
+  University Medicine Oldenburg, Germany
+</div>
+<p class="small">The application's user interface is in German. German terms are given in quotation marks,
+with a translation in brackets.</p>
+
+<h2>1. What is the demo?</h2>
+<p>“Wartungsplan” (maintenance plan) is a web application that we use in the central laboratory of
+University Medicine Oldenburg to document instrument maintenance, instead of paper lists next to the
+instruments. The demo shows the application with the maintenance plans of our 9 instruments at five
+workstations.</p>
+<ul>
+  <li><b>No login needed.</b> You are logged in automatically as a demo administrator and can see every function.</li>
+  <li><b>Fictitious data only.</b> All entries and initials (e.g. <code>abe</code>, <code>kmu</code>) are made up.</li>
+  <li><b>Reset daily.</b> The sample data are regenerated every day. Until then, your changes are visible to other visitors too.</li>
+  <li><b>Separate from the laboratory.</b> The demo has its own database; you cannot change anything in the laboratory's real maintenance plan.</li>
+</ul>
+<div class="warn">Please do not enter real names or any personal data.</div>
+
+<h2>2. A five-minute tour</h2>
+
+<h3>Start page</h3>
+<p>The start page lists all instruments by workstation, each with the number of tasks still open today.
+At the top you can see how much is open in total, what was left over from yesterday and how far the day
+has progressed.</p>
+<figure><img src="img/startseite.png" alt="Start page"><figcaption>Start page of the demo with fictitious data.</figcaption></figure>
+
+<h3>Ticking off tasks</h3>
+<ol>
+  <li>Click on an instrument, for example <b>“Hämatologie”</b> (haematology).</li>
+  <li>You only see the tasks that are due today. Tasks with a fixed time are listed at the top in a red box.</li>
+  <li>Tick <b>“Erledigt”</b> (done) next to a task. You can add a comment if you like.</li>
+  <li>Or choose <b>“Nicht erledigt”</b> (not done) and select a reason, e.g. instrument out of order. Without a reason, nothing is saved.</li>
+</ol>
+<figure><img src="img/tagesliste.png" alt="Daily list"><figcaption>Daily list of an instrument: tick a task as done, or record it as not done with a reason.</figcaption></figure>
+
+<h3>Overdue tasks</h3>
+<p>The <b>“Überfällige Aufgaben”</b> (overdue tasks) tab collects everything that was missed in the last
+14 days. Entries can be made up there as well.</p>
+
+<h3>Monthly overview, late entries and PDF</h3>
+<p>The <b>“Monatsübersicht”</b> (monthly overview) tab shows the month like the former paper list: tasks in
+rows, days in columns, and in each box the initials of the person who did the task.</p>
+<ul>
+  <li><b>PDF:</b> downloads the monthly plan for printing or filing.</li>
+  <li><b>“Nachtrag”</b> (late entry): adds a forgotten task for an earlier day.</li>
+</ul>
+<figure><img src="img/monatsuebersicht.png" alt="Monthly overview"><figcaption>Monthly overview with initials per day and task.</figcaption></figure>
+
+<h2>3. Trying the administration functions</h2>
+<p>The <b>“Verwaltung”</b> (administration) menu gives you the functions that only administrators have in
+the laboratory:</p>
+<table>
+  <tr><th style="width:32%">Menu item</th><th>What you can do there</th></tr>
+  <tr><td>“Neue Aufgabe hinzufügen” (add a new task)</td><td>Choose the instrument (“Gerät”) and the section (“Wartungsabschnitt”, e.g. “Täglich” = daily or “Wöchentlich (Montag)” = weekly on Monday), type the task (“Aufgabe”) and click “Aufgabe hinzufügen”. The task appears in the plan straight away and in the daily list whenever it is due. On the same page, under “Aufgabe bearbeiten” (edit task), you can rename a task, move it to another section or delete it.</td></tr>
+  <tr><td>“Ungefüllten Wartungsplan herunterladen” (empty plan)</td><td>An empty plan for any instrument and month as a PDF, e.g. in case the system is down.</td></tr>
+  <tr><td>“Alle Aufgaben sehen” (all tasks)</td><td>All tasks of all instruments, grouped by workstation.</td></tr>
+  <tr><td>“Feedback ansehen” (feedback)</td><td>Messages sent with “Feedback / Problem melden” (report a problem).</td></tr>
+  <tr><td>“Änderungsprotokoll” (audit trail)</td><td>Who entered or changed what, and when; with filters and CSV export.</td></tr>
+  <tr><td>“Kopf-/Fußzeile ändern” (header/footer)</td><td>Instrument title, footer text and version shown in the plan and the PDF.</td></tr>
+</table>
+<p class="small">User management is hidden in the demo.</p>
+
+<h2>4. Creating your own maintenance plan</h2>
+
+<h3>In the demo</h3>
+<p>In the demo you can add, edit and delete your own <b>tasks</b> for the existing instruments (section 3).
+Your own <b>instruments</b> or workstations cannot be created in the user interface. Remember that
+everything is reset the next day.</p>
+
+<h3>In your own laboratory</h3>
+<p>For a permanent maintenance plan with your own instruments, your laboratory needs its own installation.
+Someone from IT or with R skills should help, because instruments and their task templates are currently
+defined in the program code.</p>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Step</th><th>What to do</th></tr>
+  <tr><td>1</td><td>Requirements</td><td>A server with R (tested with version 4.5) and Shiny Server, plus a PostgreSQL database with its own database user.</td></tr>
+  <tr><td>2</td><td>Source code</td><td>Please ask us for the source code (contact above); a release on GitHub is in preparation.</td></tr>
+  <tr><td>3</td><td>Database access</td><td>Put the credentials into the <code>.Renviron</code> file of the user that runs the app: <code>DB_NAME</code>, <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>. The application creates its tables itself on first start. The same file holds the initials of the first administrators (<code>WP_SEED_ADMINS=abc,def</code>) and the text telling staff whom to contact (<code>WP_ADMIN_CONTACT</code>).</td></tr>
+  <tr><td>4</td><td>Define instruments</td><td>Edit the list of instruments (ID and name) in the function <code>ensure_schema()</code>.</td></tr>
+  <tr><td>5</td><td>Tasks per instrument</td><td>Add a template for each instrument in <code>build_initial_table()</code>: one row per section (e.g. “Täglich”, “Wöchentlich (Mittwoch)”, “Monatlich”, “Quartalsweise”, “Bei Bedarf”), followed by one row per task. The section names decide on which days the tasks are due.</td></tr>
+  <tr><td>6</td><td>Workstations</td><td>Adjust how instruments are grouped on the start page in the <code>arbeitsplaetze</code> lists.</td></tr>
+  <tr><td>7</td><td>First login</td><td>The administrators from <code>WP_SEED_ADMINS</code> log in with their initials and an empty password and set their password at that point. They then create further users in the interface.</td></tr>
+  <tr><td>8</td><td>Daily use</td><td>From then on, tasks are added, changed or deleted in the interface under “Verwaltung”, without programming.</td></tr>
+</table>
+<div class="box">Would you like to use the maintenance plan in your laboratory? Get in touch: we are happy
+to help with the setup, and we collect requests so that instruments can be added without programming in
+the future.</div>
+
+<h2>5. Data protection</h2>
+<p>The demo only stores the entries that visitors make themselves, and resets them every day. In the
+laboratory's real system, all data stay on the server of University Medicine Oldenburg; passwords are only
+stored in encrypted form.</p>
+
+<p class="small">Last updated: December 2026</p>
+</body>
+</html>

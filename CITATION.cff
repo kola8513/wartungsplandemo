@@ -1,0 +1,25 @@
+# Citation metadata (https://citation-file-format.github.io). GitHub shows a
+# "Cite this repository" button from this file. Fill in the [placeholders].
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Wartungsplan: digital maintenance plans for laboratory analysers"
+type: software
+authors:
+  - family-names: Kaur
+    given-names: Yadwinder
+    affiliation: "Universitätsinstitut für Klinische Chemie und Laboratoriumsmedizin, Universitätsmedizin Oldenburg"
+    # orcid: "https://orcid.org/[ORCID]"
+  # - family-names: [further authors]
+version: "1.12.0"
+# date-released: "YYYY-MM-DD"   # add with the first GitHub release
+license: CC0-1.0            # check: see docs/PUBLISHING.md, step 2
+repository-code: "https://github.com/kola8513/wartungsplandemo"
+url: "https://kc.uol.de/wartungsplandemo"
+keywords:
+  - laboratory medicine
+  - maintenance
+  - quality management
+  - ISO 15189
+  - R
+  - Shiny
+# doi: "[Zenodo DOI after the first release]"

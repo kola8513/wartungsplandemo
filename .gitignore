@@ -1,0 +1,28 @@
+# Credentials and local R state -- never commit
+.Renviron
+*.env
+demo_db.env
+.Rhistory
+.RData
+.Rproj.user/
+.Rprofile
+
+# renv: commit renv.lock, not the library
+renv/library/
+renv/staging/
+renv/local/
+
+# Generated test output
+tests/testergebnis_*.txt
+tests/testthat/_problems/
+
+# Uploads and local backups
+www/uploads/
+backups/
+*.bak
+app.R.old-*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
