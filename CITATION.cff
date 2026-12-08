@@ -10,7 +10,7 @@ authors:
     affiliation: "Universitätsinstitut für Klinische Chemie und Laboratoriumsmedizin, Universitätsmedizin Oldenburg"
     # orcid: "https://orcid.org/[ORCID]"
   # - family-names: [further authors]
-version: "1.12.0"
+version: "1.13.0"
 # date-released: "YYYY-MM-DD"   # add with the first GitHub release
 license: CC0-1.0            # check: see docs/PUBLISHING.md, step 2
 repository-code: "https://github.com/kola8513/wartungsplandemo"
