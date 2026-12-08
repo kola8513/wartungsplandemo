@@ -190,31 +190,6 @@ Die Tests laufen bei jeder Änderung automatisch über GitHub Actions.
 
 ---
 
-## Sicherheit und Datenschutz
-
-Zugangsdaten stehen nie im Code, sondern in Umgebungsvariablen. Repository und
-Demo enthalten keine echten Labordaten. Sicherheitsprobleme bitte vertraulich
-melden: [SECURITY.md](SECURITY.md).
-
----
-
-## Zitieren
-
-Siehe [CITATION.cff](CITATION.cff) („Cite this repository“ auf GitHub).
-
----
-
-## Zukünftige Erweiterungen
-
-Geplante Weiterentwicklungen umfassen unter anderem:
-
-* **Auswertungen über längere Zeiträume**
-* **Erweiterte Geräteverwaltung und Schnittstellen**
-* **„Arbeitstäglich“ als echter Zeitplan, Feiertage bei Monats-/Quartalsterminen**
-* **AI / Predictive Maintenance**
-
----
-
 ## Hinweis
 
 Dieses Repository dient zur Dokumentation und Demonstration des Projekts. Produktive Daten, Zugangsdaten oder vertrauliche Informationen aus dem klinischen Umfeld gehören nicht in ein öffentliches Repository.
