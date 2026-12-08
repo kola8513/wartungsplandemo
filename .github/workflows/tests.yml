@@ -1,0 +1,49 @@
+# Runs the test suite on every push and pull request.
+# No database and no secrets are needed: database code is tested with a fake DB.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      LANG: de_DE.UTF-8           # the app uses German dates; tests also cover other locales
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: German locale
+        run: |
+          sudo locale-gen de_DE.UTF-8
+          sudo update-locale
+
+      - name: System libraries (PostgreSQL client for RPostgres)
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true      # prebuilt binaries, faster installs
+
+      - name: R packages
+        run: |
+          Rscript -e 'install.packages(c(
+            "shiny", "shinydashboard", "shinydashboardPlus", "fresh", "shinyjs",
+            "rhandsontable", "digest", "DBI", "RPostgres", "jsonlite", "bcrypt",
+            "dplyr", "stringr", "DT", "testthat", "withr"))'
+
+      - name: Run tests
+        run: Rscript tests/run_tests.R
+
+      - name: Keep the test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testergebnis
+          path: tests/testergebnis_*.txt

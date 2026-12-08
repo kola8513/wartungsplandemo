@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wartungsplan – Anleitung zur Demo</title>
+<link rel="stylesheet" href="guide.css">
+</head>
+<body>
+
+<h1>Wartungsplan – Anleitung zur Demo</h1>
+<p class="sub">Für Leserinnen und Leser, die die Anwendung ausprobieren oder im eigenen Labor einsetzen möchten</p>
+
+<div class="box">
+  <b>Demo:</b> https://kc.uol.de/wartungsplandemo<br>
+  <b>Quellcode und Fragen:</b> https://github.com/kola8513/wartungsplandemo<br>
+  Yadwinder Kaur, Universitätsinstitut für Klinische Chemie und Laboratoriumsmedizin,
+  Universitätsmedizin Oldenburg
+</div>
+
+<h2>1. Was ist die Demo?</h2>
+<p>Der Wartungsplan ist eine Web-Anwendung, mit der wir im Zentrallabor der Universitätsmedizin
+Oldenburg die Gerätewartung dokumentieren, statt Papierlisten neben die Geräte zu legen. Die Demo zeigt
+die Anwendung mit den Wartungsplänen unserer 9 Geräte an fünf Arbeitsplätzen.</p>
+<ul>
+  <li><b>Keine Anmeldung nötig.</b> Sie sind automatisch als Demo-Administrator angemeldet und sehen alle Funktionen.</li>
+  <li><b>Nur fiktive Daten.</b> Alle Einträge und Namenskürzel (z. B. <code>abe</code>, <code>kmu</code>) sind erfunden.</li>
+  <li><b>Täglich neu.</b> Jeden Tag werden die Beispieldaten neu erzeugt. Ihre Änderungen sind bis dahin auch für andere Besucher sichtbar.</li>
+  <li><b>Getrennt vom Laborbetrieb.</b> Die Demo hat eine eigene Datenbank; Sie können nichts am echten Wartungsplan des Labors verändern.</li>
+</ul>
+<div class="warn">Bitte geben Sie keine echten Namen oder personenbezogenen Daten ein.</div>
+
+<h2>2. Rundgang in fünf Minuten</h2>
+
+<h3>Startseite</h3>
+<p>Die Startseite zeigt alle Geräte nach Arbeitsplatz, jeweils mit der Zahl der heute noch offenen
+Aufgaben. Oben sehen Sie, wie viel insgesamt offen ist, was vom Vortag liegen geblieben ist und wie weit
+der Tag fortgeschritten ist.</p>
+<figure><img src="img/startseite.png" alt="Startseite"><figcaption>Startseite der Demo mit fiktiven Daten.</figcaption></figure>
+
+<h3>Aufgaben abhaken</h3>
+<ol>
+  <li>Klicken Sie auf ein Gerät, zum Beispiel <b>Hämatologie</b>.</li>
+  <li>Sie sehen nur die Aufgaben, die heute fällig sind. Aufgaben mit fester Uhrzeit stehen oben in einem roten Kasten.</li>
+  <li>Setzen Sie bei einer Aufgabe den Haken bei <b>„Erledigt“</b>. Optional können Sie einen Kommentar eintragen.</li>
+  <li>Oder wählen Sie <b>„Nicht erledigt“</b> und einen Grund (z. B. Gerät defekt). Ohne Grund wird nicht gespeichert.</li>
+</ol>
+<figure><img src="img/tagesliste.png" alt="Tagesliste"><figcaption>Tagesliste eines Geräts: erledigt abhaken oder mit Grund als nicht erledigt eintragen.</figcaption></figure>
+
+<h3>Überfällige Aufgaben</h3>
+<p>Der Reiter <b>„Überfällige Aufgaben“</b> sammelt, was in den letzten 14 Tagen versäumt wurde. Dort kann
+man Einträge auch nachholen.</p>
+
+<h3>Monatsübersicht, Nachtrag und PDF</h3>
+<p>Der Reiter <b>„Monatsübersicht“</b> zeigt den Monat wie die frühere Papierliste: Aufgaben in Zeilen,
+Tage in Spalten, in jedem Feld das Kürzel der Person, die die Aufgabe erledigt hat.</p>
+<ul>
+  <li><b>PDF:</b> lädt den Monatsplan zum Ausdrucken oder Ablegen herunter.</li>
+  <li><b>Nachtrag:</b> trägt eine vergessene Aufgabe für einen früheren Tag nach.</li>
+</ul>
+<figure><img src="img/monatsuebersicht.png" alt="Monatsübersicht"><figcaption>Monatsübersicht mit Kürzeln je Tag und Aufgabe.</figcaption></figure>
+
+<h2>3. Verwaltung ausprobieren</h2>
+<p>Über das Menü <b>„Verwaltung“</b> erreichen Sie die Funktionen, die im Labor nur Administratoren haben:</p>
+<table>
+  <tr><th style="width:32%">Menüpunkt</th><th>Was Sie dort tun können</th></tr>
+  <tr><td>Neue Aufgabe hinzufügen</td><td><b>Gerät</b> und <b>Wartungsabschnitt</b> (z. B. „Täglich“ oder „Wöchentlich (Montag)“) wählen, den Text der <b>Aufgabe</b> eingeben, <b>„Aufgabe hinzufügen“</b>. Die Aufgabe erscheint sofort im Plan und in der Tagesliste, sobald sie fällig ist. Auf derselben Seite lässt sich unter <b>„Aufgabe bearbeiten“</b> eine Aufgabe umbenennen, in einen anderen Abschnitt verschieben oder löschen.</td></tr>
+  <tr><td>Ungefüllten Wartungsplan herunterladen</td><td>Leeren Plan eines Geräts für einen beliebigen Monat als PDF, z. B. für den Fall eines Systemausfalls.</td></tr>
+  <tr><td>Alle Aufgaben sehen</td><td>Übersicht aller Aufgaben aller Geräte, nach Arbeitsplatz geordnet.</td></tr>
+  <tr><td>Feedback ansehen</td><td>Meldungen, die über „Feedback / Problem melden“ eingegangen sind.</td></tr>
+  <tr><td>Änderungsprotokoll</td><td>Wer hat wann was eingetragen oder geändert; mit Filtern und CSV-Export.</td></tr>
+  <tr><td>Kopf-/Fußzeile ändern</td><td>Gerätetitel, Fußzeilentext und Version, die im Plan und im PDF erscheinen.</td></tr>
+</table>
+<p class="small">Die Benutzerverwaltung ist in der Demo ausgeblendet.</p>
+
+<h2>4. Einen eigenen Wartungsplan anlegen</h2>
+
+<h3>In der Demo</h3>
+<p>In der Demo können Sie eigene <b>Aufgaben</b> zu den vorhandenen Geräten anlegen, bearbeiten und
+löschen (Abschnitt 3). Eigene <b>Geräte</b> oder Arbeitsplätze lassen sich in der Oberfläche nicht anlegen.
+Beachten Sie außerdem, dass alles am nächsten Tag zurückgesetzt wird.</p>
+
+<h3>Im eigenen Labor</h3>
+<p>Für einen dauerhaften Wartungsplan mit Ihren eigenen Geräten braucht das Labor eine eigene Installation.
+Dafür sollte jemand aus der IT oder mit R-Kenntnissen mitarbeiten, denn Geräte und ihre Aufgabenvorlagen
+sind derzeit im Programmcode hinterlegt.</p>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Schritt</th><th>Was zu tun ist</th></tr>
+  <tr><td>1</td><td>Voraussetzungen</td><td>Ein Server mit R (getestet mit Version 4.5) und Shiny Server, dazu eine PostgreSQL-Datenbank mit eigenem Datenbankbenutzer.</td></tr>
+  <tr><td>2</td><td>Programmcode</td><td>Den Quellcode erhalten Sie über den Kontakt oben; eine Veröffentlichung auf GitHub ist in Vorbereitung.</td></tr>
+  <tr><td>3</td><td>Datenbank-Zugang</td><td>Zugangsdaten in die Datei <code>.Renviron</code> des Benutzers eintragen, unter dem die App läuft: <code>DB_NAME</code>, <code>DB_HOST</code>, <code>DB_PORT</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>. Die Tabellen legt die Anwendung beim ersten Start selbst an. In dieselbe Datei gehören die Kürzel der ersten Administratoren (<code>WP_SEED_ADMINS=abc,def</code>) und der Text, an wen sich Mitarbeitende wenden sollen (<code>WP_ADMIN_CONTACT</code>).</td></tr>
+  <tr><td>4</td><td>Geräte festlegen</td><td>Liste der Geräte (Kennung und Name) in der Funktion <code>ensure_schema()</code> anpassen.</td></tr>
+  <tr><td>5</td><td>Aufgaben je Gerät</td><td>Für jedes Gerät in <code>build_initial_table()</code> eine Vorlage anlegen: eine Zeile pro Wartungsabschnitt (z. B. „Täglich“, „Wöchentlich (Mittwoch)“, „Monatlich“, „Quartalsweise“, „Bei Bedarf“), darunter eine Zeile pro Aufgabe. Die Abschnittsnamen bestimmen, an welchen Tagen die Aufgaben fällig sind.</td></tr>
+  <tr><td>6</td><td>Arbeitsplätze</td><td>Die Gruppierung der Geräte auf der Startseite in den Listen <code>arbeitsplaetze</code> anpassen.</td></tr>
+  <tr><td>7</td><td>Erste Anmeldung</td><td>Die Administratoren aus <code>WP_SEED_ADMINS</code> melden sich mit ihrem Kürzel und leerem Passwort an und legen dabei ihr Passwort fest. Danach legen sie in der Oberfläche weitere Benutzer an.</td></tr>
+  <tr><td>8</td><td>Laufender Betrieb</td><td>Aufgaben hinzufügen, ändern oder löschen geht ab jetzt in der Oberfläche unter „Verwaltung“, ohne Programmierung.</td></tr>
+</table>
+<div class="box">Sie möchten den Wartungsplan in Ihrem Labor einsetzen? Schreiben Sie uns gern; wir
+helfen bei der Einrichtung und sammeln Wünsche, damit Geräte künftig auch ohne Programmierung angelegt
+werden können.</div>
+
+<h2>5. Datenschutz</h2>
+<p>Die Demo speichert nur die Einträge, die Besucher selbst machen, und setzt sie täglich zurück. Im
+echten Laborbetrieb bleiben alle Daten auf dem Server der Universitätsmedizin Oldenburg; Passwörter
+werden nur verschlüsselt gespeichert.</p>
+
+<p class="small">Stand: Dezember 2026</p>
+</body>
+</html>
